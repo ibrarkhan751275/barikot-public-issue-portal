@@ -1,0 +1,546 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <base target="_top">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Find My Complaints | BPIP</title>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 20px;
+      background: #eef4f3;
+      color: #263238;
+      font-family: Arial, sans-serif;
+    }
+
+    .container {
+      max-width: 650px;
+      margin: 25px auto;
+    }
+
+    .header {
+      background: #0e5a63;
+      color: white;
+      text-align: center;
+      padding: 25px 15px;
+      border-radius: 12px 12px 0 0;
+    }
+
+    .header h1 {
+      margin: 0 0 8px;
+      font-size: 25px;
+    }
+
+    .header p {
+      margin: 0;
+      font-size: 14px;
+    }
+
+    .panel {
+      background: white;
+      padding: 24px;
+      margin-bottom: 18px;
+      border-radius: 12px;
+      box-shadow: 0 3px 12px rgba(0,0,0,.07);
+    }
+
+    h2 {
+      color: #0e5a63;
+      margin-top: 0;
+      font-size: 21px;
+    }
+
+    .description {
+      color: #607174;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+
+    label {
+      display: block;
+      font-weight: bold;
+      margin: 17px 0 7px;
+      font-size: 14px;
+    }
+
+    input {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #cbd8d8;
+      border-radius: 8px;
+      font-size: 16px;
+      outline: none;
+    }
+
+    input:focus { border-color: #0e5a63; }
+
+    button {
+      border: 0;
+      border-radius: 8px;
+      padding: 13px 18px;
+      background: #0e5a63;
+      color: white;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    button:hover { background: #08454d; }
+
+    button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .mainButton {
+      width: 100%;
+      margin-top: 20px;
+    }
+
+    .message {
+      margin-top: 15px;
+      padding: 12px;
+      border-radius: 8px;
+      display: none;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .error {
+      display: block;
+      color: #9b2525;
+      background: #fff0f0;
+    }
+
+    .success {
+      display: block;
+      color: #17643c;
+      background: #eaf8ef;
+    }
+
+    .complaint {
+      border: 1px solid #d7e4e3;
+      border-left: 4px solid #0e5a63;
+      padding: 15px;
+      border-radius: 9px;
+      margin-top: 13px;
+    }
+
+    .complaint h3 {
+      margin: 0 0 10px;
+      color: #0e5a63;
+      font-size: 17px;
+      word-break: break-word;
+    }
+
+    .complaint p {
+      margin: 7px 0;
+      font-size: 14px;
+    }
+
+    .copyButton {
+      width: 100%;
+      margin-top: 10px;
+      background: #16806e;
+    }
+
+    .copyButton:hover { background: #116657; }
+
+    .trackResult {
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 9px;
+      background: #f0f7f6;
+      display: none;
+      line-height: 1.7;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 20px;
+      background: #d9eeee;
+      color: #0e5a63;
+      font-weight: bold;
+    }
+
+    .footer {
+      text-align: center;
+      margin-top: 20px;
+      font-size: 13px;
+      color: #667;
+    }
+
+    .footer a {
+      display: inline-block;
+      color: white;
+      background: #0e5a63;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: bold;
+      text-decoration: none;
+      margin-bottom: 8px;
+    }
+
+    .footer a:hover { background: #08454d; }
+
+    @media(max-width: 500px) {
+      body { padding: 12px; }
+      .container { margin: 10px auto; }
+      .panel { padding: 18px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="header">
+    <h1>Barikot Public Issue Portal</h1>
+    <p>Find and Track Your Complaints</p>
+  </div>
+
+  <div class="panel">
+
+    <h2>Find My Complaints</h2>
+
+    <p class="description">
+      Enter your registered mobile number and PIN to view
+      your Complaint IDs.
+    </p>
+
+    <label for="mobile">Registered Mobile Number</label>
+    <input
+      id="mobile"
+      type="tel"
+      placeholder="03XXXXXXXXX"
+      autocomplete="tel"
+      inputmode="numeric"
+      maxlength="11"
+    >
+
+    <label for="pin">Your PIN</label>
+    <input
+      id="pin"
+      type="password"
+      placeholder="Enter your 6-digit PIN"
+      inputmode="numeric"
+      maxlength="6"
+      autocomplete="current-password"
+    >
+
+    <button class="mainButton" id="findButton" onclick="findComplaints()">
+      Find My Complaints
+    </button>
+
+    <div id="findMessage" class="message"></div>
+    <div id="complaintList"></div>
+
+  </div>
+
+  <div class="panel">
+
+    <h2>Track Complaint</h2>
+
+    <p class="description">
+      Copy your Complaint ID from the section above and paste
+      it here to check the latest complaint status.
+    </p>
+
+    <label for="complaintId">Enter Complaint ID</label>
+
+    <input
+      id="complaintId"
+      type="text"
+      placeholder="Example: BK-XXXXXXXXXXXX"
+    >
+
+    <button class="mainButton" id="trackButton" onclick="trackComplaint()">
+      Track Complaint
+    </button>
+
+    <div id="trackMessage" class="message"></div>
+    <div id="trackResult" class="trackResult"></div>
+
+  </div>
+
+  <div class="footer">
+
+    <a id="homeButton" href="#" target="_top">
+      &#8592; Return to Homepage
+    </a>
+
+    <p>Community reporting service · Barikot</p>
+
+  </div>
+
+</div>
+
+<script>
+
+  // Homepage URL supplied by Code.gs.
+  // No hardcoded Googleusercontent URL is used.
+  google.script.run
+    .withSuccessHandler(function(url) {
+      if (url) {
+        document.getElementById('homeButton').href =
+          url + '?page=home';
+      }
+    })
+    .withFailureHandler(function() {
+      document.getElementById('homeButton').textContent =
+        'Homepage link unavailable. Please reload.';
+    })
+    .getHomepageUrl();
+
+  function showMessage(id, message, type) {
+    const box = document.getElementById(id);
+    box.textContent = message;
+    box.className = 'message ' + type;
+  }
+
+  function clearMessage(id) {
+    const box = document.getElementById(id);
+    box.textContent = '';
+    box.className = 'message';
+  }
+
+  document.getElementById('mobile').addEventListener('input', function() {
+    this.value = this.value.replace(/\D/g, '').slice(0, 11);
+  });
+
+  document.getElementById('pin').addEventListener('input', function() {
+    this.value = this.value.replace(/\D/g, '').slice(0, 6);
+  });
+
+  function findComplaints() {
+
+    const mobile = document.getElementById('mobile').value.trim();
+    const pin = document.getElementById('pin').value.trim();
+
+    const button = document.getElementById('findButton');
+    const list = document.getElementById('complaintList');
+
+    clearMessage('findMessage');
+    list.innerHTML = '';
+
+    if (!/^03[0-9]{9}$/.test(mobile)) {
+      showMessage('findMessage',
+        'Please enter a valid 11-digit Pakistani mobile number.',
+        'error');
+      return;
+    }
+
+    if (!/^[0-9]{6}$/.test(pin)) {
+      showMessage('findMessage',
+        'Please enter your 6-digit PIN.',
+        'error');
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = 'Searching...';
+
+    google.script.run
+      .withSuccessHandler(function(result) {
+
+        button.disabled = false;
+        button.textContent = 'Find My Complaints';
+
+        if (!Array.isArray(result) || result.length === 0) {
+          showMessage('findMessage',
+            'No complaints found for this mobile number.',
+            'error');
+          return;
+        }
+
+        showMessage('findMessage',
+          'Your complaints were found successfully.',
+          'success');
+
+        result.forEach(function(item) {
+
+          const card = document.createElement('div');
+          card.className = 'complaint';
+
+          const heading = document.createElement('h3');
+          heading.textContent = item.id || 'Complaint ID';
+
+          const date = document.createElement('p');
+          date.textContent = 'Date: ' + (item.date || '—');
+
+          const department = document.createElement('p');
+          department.textContent = 'Department: ' +
+            (item.department || '—');
+
+          const copy = document.createElement('button');
+          copy.className = 'copyButton';
+          copy.textContent = 'Copy Complaint ID';
+
+          copy.onclick = function() {
+            copyComplaintId(item.id, copy);
+          };
+
+          card.appendChild(heading);
+          card.appendChild(date);
+          card.appendChild(department);
+          card.appendChild(copy);
+
+          list.appendChild(card);
+        });
+
+      })
+      .withFailureHandler(function(error) {
+
+        button.disabled = false;
+        button.textContent = 'Find My Complaints';
+
+        const message = String(error.message || error);
+
+        if (message.includes('LOCKED')) {
+          showMessage('findMessage',
+            'Too many incorrect PIN attempts. Please try again after 15 minutes.',
+            'error');
+        } else if (message.includes('PIN')) {
+          showMessage('findMessage',
+            'Incorrect PIN or no PIN is registered for this mobile number.',
+            'error');
+        } else if (message.includes('MOBILE')) {
+          showMessage('findMessage',
+            'Please enter a valid 11-digit mobile number.',
+            'error');
+        } else {
+          showMessage('findMessage',
+            'Unable to find complaints. Please try again.',
+            'error');
+        }
+
+      })
+      .findMyComplaints(mobile, pin);
+  }
+
+  function copyComplaintId(id, button) {
+
+    if (!id) return;
+
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(id).then(function() {
+        button.textContent = 'Copied!';
+        setTimeout(function() {
+          button.textContent = 'Copy Complaint ID';
+        }, 1800);
+      }).catch(function() {
+        fallbackCopy(id, button);
+      });
+    } else {
+      fallbackCopy(id, button);
+    }
+  }
+
+  function fallbackCopy(id, button) {
+
+    const temp = document.createElement('textarea');
+    temp.value = id;
+    document.body.appendChild(temp);
+    temp.select();
+
+    try {
+      document.execCommand('copy');
+      button.textContent = 'Copied!';
+    } catch (error) {
+      button.textContent = 'Copy failed';
+    }
+
+    temp.remove();
+
+    setTimeout(function() {
+      button.textContent = 'Copy Complaint ID';
+    }, 1800);
+  }
+
+  function trackComplaint() {
+
+    const id = document.getElementById('complaintId').value.trim();
+    const button = document.getElementById('trackButton');
+    const result = document.getElementById('trackResult');
+
+    clearMessage('trackMessage');
+    result.style.display = 'none';
+    result.innerHTML = '';
+
+    if (!id) {
+      showMessage('trackMessage',
+        'Please enter your Complaint ID.',
+        'error');
+      return;
+    }
+
+    button.disabled = true;
+    button.textContent = 'Checking...';
+
+    google.script.run
+      .withSuccessHandler(function(data) {
+
+        button.disabled = false;
+        button.textContent = 'Track Complaint';
+
+        if (!data) {
+          showMessage('trackMessage',
+            'Complaint ID not found. Please check your ID.',
+            'error');
+          return;
+        }
+
+        const title = document.createElement('h3');
+        title.textContent = 'Complaint Details';
+
+        const department = document.createElement('p');
+        department.textContent = 'Department: ' +
+          (data.department || '—');
+
+        const statusLine = document.createElement('p');
+        statusLine.appendChild(
+          document.createTextNode('Current Status: ')
+        );
+
+        const status = document.createElement('span');
+        status.className = 'status';
+        status.textContent = data.status || 'Submitted';
+
+        statusLine.appendChild(status);
+
+        const note = document.createElement('p');
+        note.textContent = 'Public Note: ' +
+          (data.note || 'No public update yet.');
+
+        result.appendChild(title);
+        result.appendChild(department);
+        result.appendChild(statusLine);
+        result.appendChild(note);
+
+        result.style.display = 'block';
+      })
+      .withFailureHandler(function(error) {
+
+        button.disabled = false;
+        button.textContent = 'Track Complaint';
+
+        showMessage('trackMessage',
+          error.message || 'Unable to track this complaint.',
+          'error');
+      })
+      .trackComplaint(id);
+  }
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,1010 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Barikot Public Issue Portal</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Nastaliq+Urdu&display=swap');
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  background:#eef4f3;
+  color:#14282b;
+  font:17px/1.6 system-ui,sans-serif;
+}
+
+#homepageNoticeBox {
+  margin-top: 12px;
+  padding: 12px;
+  background: #ffffff;
+  border: 1px solid #d7e6e5;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  overflow: hidden;
+  font-family: Arial, sans-serif;
+}
+
+#homepageNoticeBox[hidden] {
+  display: none !important;
+}
+
+.notice-heading {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #087c83;
+  font-size: 12px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.notice-icon {
+  font-size: 18px;
+}
+
+.notice-badge {
+  background: #eaf5f4;
+  color: #087c83;
+  padding: 4px 7px;
+  border-radius: 5px;
+}
+
+.notice-window {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+}
+
+.notice-text {
+  display: inline-block;
+  padding-left: 100%;
+  color: #075d63;
+  font-size: 13px;
+  font-family: Arial, sans-serif !important;
+  animation: bpipNoticeScroll 18s linear infinite;
+}
+
+@keyframes bpipNoticeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+/* Urdu notice scroll: Right to Left */
+#homepageNoticeBox.urdu .notice-text {
+  animation-direction: reverse !important;
+}
+
+/* URDU CITIZEN NOTICE */
+#homepageNoticeBox.urdu .notice-heading {
+  direction: rtl;
+  font-family: 'Jameel Noori Nastaleeq',
+    'Jameel Noori Nastaliq',
+    'Noto Nastaliq Urdu', serif;
+}
+
+#homepageNoticeBox.urdu .notice-text {
+  font-family: 'Jameel Noori Nastaleeq',
+    'Jameel Noori Nastaliq',
+    'Noto Nastaliq Urdu', serif !important;
+  direction: rtl;
+}
+
+html[lang="ur"] body,
+html[lang="ur"] body *{
+  font-family:'Jameel Noori Nastaleeq','Jameel Noori Nastaliq','Noto Nastaliq Urdu',serif;
+  line-height:2.2;
+}
+
+header{
+  background:#0e5a63;
+  color:#fff;
+  padding:20px;
+}
+
+header div,main{
+  max-width:620px;
+  margin:auto;
+}
+
+main{padding:20px}
+
+h1{
+  margin:0;
+  font-size:1.5rem;
+}
+
+img{
+  display:block;
+  width:100%;
+  height:auto;
+  border-radius:10px;
+  margin-top:12px;
+}
+
+#banner{
+  content-visibility:auto;
+}
+
+label{
+  display:block;
+  margin-top:14px;
+  font-weight:600;
+}
+
+input,select,textarea,button,.btn{
+  display:block;
+  width:100%;
+  font:inherit;
+  padding:10px;
+  border:1px solid #b9cccb;
+  border-radius:6px;
+  background:#fff;
+  color:#14282b;
+}
+
+input[type=checkbox]{
+  display:inline;
+  width:auto;
+}
+
+button,.btn{
+  margin-top:14px;
+  background:#0e5a63;
+  color:#fff;
+  text-align:center;
+  text-decoration:none;
+  cursor:pointer;
+}
+
+button:disabled{opacity:.6}
+
+header button{
+  width:auto;
+  border-color:#fff;
+}
+
+.hp{
+  position:absolute;
+  left:-10000px;
+}
+
+output{
+  display:block;
+  margin-top:14px;
+  font-weight:600;
+  overflow-wrap:anywhere;
+}
+
+/* SUCCESS MESSAGE */
+
+.success-box{
+  background:#fff;
+  border:1px solid #b9d9ce;
+  border-radius:12px;
+  padding:22px 16px;
+  margin-top:18px;
+  text-align:center;
+  box-shadow:0 3px 12px rgba(0,0,0,.05);
+}
+
+.success-icon{
+  width:55px;
+  height:55px;
+  margin:0 auto 10px;
+  border-radius:50%;
+  background:#e3f5ec;
+  color:#16834b;
+  font-size:34px;
+  line-height:55px;
+}
+
+.success-box h2{
+  color:#16834b;
+  margin:5px 0;
+}
+
+.success-box p{
+  margin:6px 0;
+  font-weight:400;
+}
+
+.id-label{
+  margin-top:18px;
+  font-size:13px;
+  color:#647575;
+}
+
+.id-value{
+  display:block;
+  background:#f0f6f5;
+  border:1px dashed #0e5a63;
+  border-radius:8px;
+  padding:13px 8px;
+  margin-top:7px;
+  font-size:19px;
+  font-weight:800;
+  color:#0e5a63;
+  overflow-wrap:anywhere;
+  direction:ltr;
+}
+
+.copy-button{
+  max-width:230px;
+  margin:13px auto 0;
+}
+
+.save-note{
+  color:#687a7b;
+  font-size:13px;
+  margin-top:12px !important;
+}
+
+.error-message{
+  color:#b42318;
+}
+
+.info-note{
+  color:#805400;
+  background:#fff7e5;
+  border:1px solid #ead49b;
+  border-radius:8px;
+  padding:10px;
+  margin-top:12px;
+  font-size:14px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div>
+  <h1 data-t="title"></h1>
+  <img id="banner" alt="BPIP" hidden>
+  <p data-t="intro"></p>
+  <button type="button" id="lang"></button>
+</div>
+
+<!-- BPIP Citizen Notice -->
+<div id="homepageNoticeBox" hidden>
+
+  <div class="notice-heading">
+    <span class="notice-icon">🔔</span>
+    <strong id="noticeHeading">PUBLIC NOTICE</strong>
+    <span class="notice-badge">BPIP</span>
+  </div>
+
+  <div class="notice-window">
+    <div id="noticeText" class="notice-text"></div>
+  </div>
+
+</div>
+
+</header>
+
+<main>
+
+<a class="btn" id="find" href="#" data-t="find"></a>
+
+<form id="f">
+
+  <p>
+    <strong data-t="tehsil"></strong>:
+    <strong data-t="place"></strong>
+  </p>
+
+  <label>
+    <span data-t="vc"></span>
+    <select name="vc" required></select>
+  </label>
+
+  <label>
+    <span data-t="mohalla"></span>
+    <input name="mohalla" required maxlength="45" dir="auto">
+  </label>
+
+  <label>
+    <span data-t="department"></span>
+    <select name="department" required></select>
+  </label>
+
+  <label>
+    <span data-t="category"></span>
+    <input name="category" required maxlength="80" dir="auto">
+  </label>
+
+  <label>
+    <span data-t="description"></span>
+    <textarea name="description" rows="5" required maxlength="2000" dir="auto"></textarea>
+  </label>
+
+  <label>
+    <span data-t="location"></span>
+    <input name="location" required maxlength="200" dir="auto">
+  </label>
+
+  <button type="button" id="gpsb" data-t="gps"></button>
+
+  <label>
+    <span data-t="gpsLabel"></span>
+    <input name="gps" readonly>
+  </label>
+
+  <label>
+    <span data-t="photo"></span>
+    <input type="file" id="photo" accept="image/jpeg,image/png,image/webp">
+  </label>
+
+  <label>
+    <span data-t="name"></span>
+    <input name="name" required maxlength="80" dir="auto">
+  </label>
+
+  <label>
+    <input type="checkbox" name="hideName">
+    <span data-t="hide"></span>
+  </label>
+
+  <label>
+    <span data-t="mobile"></span>
+    <input
+      name="mobile"
+      id="mobile"
+      type="tel"
+      required
+      maxlength="11"
+      minlength="11"
+      pattern="03[0-9]{9}"
+      inputmode="numeric"
+      autocomplete="tel"
+      placeholder="03xxxxxxxxx"
+      title="Enter an 11-digit mobile number starting with 03"
+      dir="ltr">
+  </label>
+
+  <label>
+    <span data-t="pin"></span>
+    <input
+      name="pin"
+      id="pin"
+      type="password"
+      required
+      maxlength="6"
+      minlength="6"
+      pattern="[0-9]{6}"
+      inputmode="numeric"
+      autocomplete="new-password"
+      placeholder="6-digit PIN"
+      dir="ltr">
+  </label>
+
+  <label>
+    <span data-t="pin2"></span>
+    <input
+      name="pin2"
+      id="pin2"
+      type="password"
+      required
+      maxlength="6"
+      minlength="6"
+      pattern="[0-9]{6}"
+      inputmode="numeric"
+      autocomplete="new-password"
+      placeholder="Confirm 6-digit PIN"
+      dir="ltr">
+  </label>
+
+  <input class="hp" name="website" tabindex="-1" autocomplete="off">
+
+  <button type="submit" id="send" data-t="send"></button>
+
+  <output id="out" aria-live="polite"></output>
+
+</form>
+
+<section id="solved" hidden>
+  <h2 data-t="solved"></h2>
+  <div id="slist"></div>
+</section>
+
+</main>
+
+<script>
+
+/* ENGLISH AND URDU TRANSLATIONS */
+
+const T = {
+
+  title:['Barikot Public Issues Portal','بریکوٹ عوامی مسائل پورٹل'],
+
+  intro:[
+    'Report a local problem. This is a community service, not a government office. In an emergency, contact emergency services.',
+    'اپنا مقامی مسئلہ درج کریں۔ یہ کمیونٹی سروس ہے، سرکاری دفتر نہیں۔ ہنگامی صورت میں ایمرجنسی سروس سے رابطہ کریں۔'
+  ],
+
+  find:['Find My Complaints','میری شکایات تلاش کریں'],
+
+  tehsil:['Tehsil','تحصیل'],
+  place:['Barikot, Swat','بریکوٹ، سوات'],
+
+  vc:['Village / neighbourhood council','ویلج / نیبرہوڈ کونسل'],
+  mohalla:['Mohalla name','محلے کا نام'],
+  department:['Department','محکمہ'],
+  category:['Type of problem','مسئلے کی قسم'],
+  description:['Describe the problem','مسئلے کی تفصیل'],
+  location:['Exact location of the problem','مسئلے کی صحیح جگہ'],
+
+  gps:['Add my current location','میرا موجودہ مقام شامل کریں'],
+  gpsLabel:['GPS coordinates','جی پی ایس مقام'],
+
+  photo:['Photo (optional)','تصویر (اختیاری)'],
+  name:['Your name','آپ کا نام'],
+  hide:['Hide my name (it will not be saved)','میرا نام چھپائیں (محفوظ نہیں ہوگا)'],
+
+  mobile:['Mobile number (11 digits)','موبائل نمبر (11 ہندسے)'],
+  pin:['PIN (6 digits)','پن (6 ہندسے)'],
+  pin2:['Confirm 6-digit PIN','6 ہندسوں کا پن دوبارہ لکھیں'],
+
+  send:['Send complaint','شکایت بھیجیں'],
+  sending:['Sending…','بھیجی جا رہی ہے…'],
+
+  thank:['Thank You!','شکریہ!'],
+  successDesc:[
+    'Your complaint has been submitted successfully.',
+    'آپ کی شکایت کامیابی سے جمع ہو گئی ہے۔'
+  ],
+  complaintId:['Your Complaint ID','آپ کا شکایت نمبر'],
+  copy:['Copy Complaint ID','شکایت نمبر کاپی کریں'],
+  copied:['Complaint ID copied successfully!','شکایت نمبر کاپی ہو گیا!'],
+  saveId:[
+    'Please save this ID for future complaint tracking.',
+    'براہِ کرم مستقبل میں شکایت ٹریک کرنے کے لیے یہ نمبر محفوظ رکھیں۔'
+  ],
+
+  missing:['Please fill all required fields.','براہِ کرم تمام ضروری خانے پُر کریں۔'],
+
+  needGps:[
+    'Please add your current location first.',
+    'پہلے اپنا موجودہ مقام شامل کریں۔'
+  ],
+
+  gpsError:[
+    'Could not get your location. Please allow location access.',
+    'مقام حاصل نہیں ہو سکا۔ مقام کی اجازت دیں۔'
+  ],
+
+  mismatch:[
+    'The two 6-digit PINs do not match.',
+    'دونوں 6 ہندسوں والے پن ایک جیسے نہیں ہیں۔'
+  ],
+
+  mobileError:[
+    'Enter a valid 11-digit mobile number starting with 03.',
+    '03 سے شروع ہونے والا 11 ہندسوں کا درست موبائل نمبر درج کریں۔'
+  ],
+
+  pinError:[
+    'PIN must contain exactly 6 digits.',
+    'پن میں بالکل 6 ہندسے ہونے چاہئیں۔'
+  ],
+
+  wrong:[
+    'Wrong PIN for this mobile number.',
+    'اس موبائل نمبر کا پن غلط ہے۔'
+  ],
+
+  locked:[
+    'Too many wrong tries. Wait 15 minutes.',
+    'بہت زیادہ غلط کوششیں۔ 15 منٹ انتظار کریں۔'
+  ],
+
+  dup:[
+    'You already have an open complaint for this department.',
+    'اس محکمے میں آپ کی ایک شکایت پہلے سے موجود ہے۔'
+  ],
+
+  busy:[
+    'Too many requests. Please try later.',
+    'بہت زیادہ درخواستیں ہیں۔ بعد میں کوشش کریں۔'
+  ],
+
+  photoError:[
+    'Choose another photo (under 8 MB).',
+    'دوسری تصویر منتخب کریں (8 ایم بی سے کم)۔'
+  ],
+
+  office:[
+    'You have previous complaints without a PIN. Please contact the BPIP office to set your PIN before using Find My Complaints.',
+    'آپ کی سابقہ شکایات کا پن موجود نہیں۔ میری شکایات تلاش کرنے کے لیے پہلے BPIP دفتر سے اپنا پن بنوائیں۔'
+  ],
+
+  fail:[
+    'Could not send. Check your internet and try again.',
+    'شکایت نہیں بھیجی جا سکی۔ انٹرنیٹ دیکھ کر دوبارہ کوشش کریں۔'
+  ],
+
+  solved:[
+    'Problems solved through BPIP',
+    'BPIP کے ذریعے حل ہونے والے مسائل'
+  ]
+};
+
+
+/* VILLAGE / COUNCIL LIST */
+
+const COUNCILS = [
+  ['Manyar','منیار'],
+  ['Ghalegay','غالیگے'],
+  ['Shingardar','شنگردار'],
+  ['Amlook Dara','املوک درہ'],
+  ['Najigram','نجیگرام'],
+  ['Aboha','ابوہا'],
+  ['Kota Sharqi','کوٹہ شرقی'],
+  ['Kota Gharbi','کوٹہ غربی'],
+  ['Parrai','پڑئی'],
+  ['Goratai','گوراتئی'],
+  ['Terang','تیرنگ'],
+  ['Ghari Shamozai','گڑھی شموزئی'],
+  ['Zarakhela','زرہ خیلہ'],
+  ['Chungai','چنگئی'],
+  ['Khazana','خزانہ'],
+  ['Barikot Sharqi','بریکوٹ شرقی'],
+  ['Barikot Gharbi','بریکوٹ غربی']
+];
+
+
+/* DEPARTMENTS */
+
+const DEPTS = [
+  ['Electricity','بجلی'],
+  ['Water Supply','پانی'],
+  ['Healthcare','صحت'],
+  ['Education','تعلیم'],
+  ['Roads and Infrastructure','سڑکیں'],
+  ['Sanitation and Waste','صفائی'],
+  ['Police and Public Safety','پولیس اور تحفظ'],
+  ['Municipal Services','بلدیاتی خدمات'],
+  ['Other','دیگر']
+];
+
+
+const $ = id => document.getElementById(id);
+const form = $('f');
+const el = form.elements;
+
+let lang = 0;
+let siteData = null;
+
+const t = key => T[key][lang];
+
+/* UPDATE CITIZEN NOTICE FOR THE SELECTED LANGUAGE */
+function updateHomepageNotice() {
+  if (!siteData) return;
+
+  const note = lang === 1
+    ? siteData.noticeUr
+    : siteData.noticeEn;
+
+  const box = $('homepageNoticeBox');
+
+  if (note && String(note).trim()) {
+    $('noticeText').textContent = note;
+    $('noticeHeading').textContent =
+      lang === 1 ? 'عوامی اطلاع' : 'PUBLIC NOTICE';
+
+    box.classList.toggle('urdu', lang === 1);
+    box.hidden = false;
+  } else {
+    box.hidden = true;
+  }
+}
+
+
+/* FILL DROPDOWNS */
+
+function fill(select, list) {
+  const chosen = select.value;
+
+  select.replaceChildren(
+    new Option(lang ? '— منتخب کریں —' : '— Select —', '')
+  );
+
+  list.forEach(item => {
+    select.add(new Option(item[lang], item[0]));
+  });
+
+  select.value = chosen;
+}
+
+
+/* LANGUAGE DISPLAY */
+
+function draw() {
+  document.documentElement.lang = lang ? 'ur' : 'en';
+  document.documentElement.dir = lang ? 'rtl' : 'ltr';
+
+  document.querySelectorAll('[data-t]').forEach(e => {
+    e.textContent = t(e.dataset.t);
+  });
+
+  $('lang').textContent = lang ? 'English' : 'اردو';
+
+  fill(el.vc, COUNCILS);
+  fill(el.department, DEPTS);
+
+  updateHomepageNotice();
+}
+
+$('lang').onclick = () => {
+  lang = 1 - lang;
+  draw();
+};
+
+el.hideName.onchange = () => {
+  el.name.required = !el.hideName.checked;
+};
+
+draw();
+
+
+/* ONLY ALLOW NUMBERS IN MOBILE AND PIN */
+
+['mobile','pin','pin2'].forEach(id => {
+  $(id).addEventListener('input', function() {
+    this.value = this.value.replace(/\D/g, '');
+
+    if (id === 'mobile') {
+      this.value = this.value.slice(0, 11);
+    } else {
+      this.value = this.value.slice(0, 6);
+    }
+  });
+});
+
+
+/* GPS LOCATION */
+
+$('gpsb').onclick = () => {
+
+  const failed = () => {
+    $('out').textContent = t('gpsError');
+    $('out').className = 'error-message';
+  };
+
+  if (!navigator.geolocation) return failed();
+
+  navigator.geolocation.getCurrentPosition(p => {
+
+    el.gps.value =
+      p.coords.latitude.toFixed(5) + ', ' +
+      p.coords.longitude.toFixed(5);
+
+    $('out').textContent = '';
+    $('out').className = '';
+
+  }, failed, { timeout:12000 });
+};
+
+
+/* COMPRESS PHOTO - OPTIONAL */
+
+async function shrink(file) {
+
+  if (!file) return '';
+
+  if (file.size > 8 * 1024 * 1024) {
+    throw new Error('PHOTO');
+  }
+
+  const bitmap = await createImageBitmap(file);
+
+  const scale = Math.min(
+    1,
+    1280 / Math.max(bitmap.width, bitmap.height)
+  );
+
+  const canvas = document.createElement('canvas');
+
+  canvas.width = Math.round(bitmap.width * scale);
+  canvas.height = Math.round(bitmap.height * scale);
+
+  canvas.getContext('2d').drawImage(
+    bitmap, 0, 0, canvas.width, canvas.height
+  );
+
+  return canvas.toDataURL('image/jpeg', 0.7).split(',')[1];
+}
+
+
+/* ERROR DISPLAY */
+
+function done(text) {
+  $('out').textContent = text;
+  $('out').className = 'error-message';
+
+  $('send').disabled = false;
+  $('send').textContent = t('send');
+}
+
+
+/* SHOW SUCCESS MESSAGE AND COMPLAINT ID */
+
+function showSuccess(response) {
+
+  const id = typeof response === 'string'
+    ? response
+    : (response && response.id ? response.id : '');
+
+  if (!id) {
+    done(t('fail'));
+    return;
+  }
+
+  $('out').className = '';
+  $('out').replaceChildren();
+
+  const box = document.createElement('div');
+  box.className = 'success-box';
+
+  const icon = document.createElement('div');
+  icon.className = 'success-icon';
+  icon.textContent = '✓';
+
+  const heading = document.createElement('h2');
+  heading.textContent = t('thank');
+
+  const description = document.createElement('p');
+  description.textContent = t('successDesc');
+
+  const idLabel = document.createElement('div');
+  idLabel.className = 'id-label';
+  idLabel.textContent = t('complaintId');
+
+  const idValue = document.createElement('div');
+  idValue.className = 'id-value';
+  idValue.textContent = id;
+
+  const copyButton = document.createElement('button');
+  copyButton.type = 'button';
+  copyButton.className = 'copy-button';
+  copyButton.textContent = t('copy');
+
+  copyButton.onclick = async () => {
+    try {
+      if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(id);
+      } else {
+        const temp = document.createElement('textarea');
+        temp.value = id;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+
+        document.body.appendChild(temp);
+        temp.select();
+
+        const copied = document.execCommand('copy');
+        temp.remove();
+
+        if (!copied) throw new Error('Copy failed');
+      }
+
+      copyButton.textContent = t('copied');
+
+    } catch (e) {
+      copyButton.textContent = id;
+    }
+  };
+
+  const note = document.createElement('p');
+  note.className = 'save-note';
+  note.textContent = t('saveId');
+
+  box.append(
+    icon,
+    heading,
+    description,
+    idLabel,
+    idValue,
+    copyButton,
+    note
+  );
+
+  if (response && response.needsOffice) {
+    const officeNote = document.createElement('p');
+    officeNote.className = 'info-note';
+    officeNote.textContent = t('office');
+    box.appendChild(officeNote);
+  }
+
+  $('out').appendChild(box);
+
+  $('send').disabled = false;
+  $('send').textContent = t('send');
+}
+
+
+/* TRANSLATE SERVER ERRORS */
+
+function errorText(e) {
+
+  const message = String(
+    e && e.message ? e.message : e || ''
+  );
+
+  const codes = {
+    DUPLICATE:'dup',
+    LOCKED:'locked',
+    PIN:'wrong',
+    PIN_MISMATCH:'mismatch',
+    MOBILE:'mobileError',
+    MISSING:'missing',
+    BUSY:'busy',
+    PHOTO:'photoError'
+  };
+
+  const code = Object.keys(codes).find(c =>
+    message.includes(c)
+  );
+
+  if (code) return t(codes[code]);
+
+  console.error('BPIP server error:', e);
+
+  return 'Server error: ' + message;
+}
+
+
+/* COMPLAINT FORM SUBMISSION */
+
+form.onsubmit = async event => {
+
+  event.preventDefault();
+
+  if (!form.reportValidity()) return;
+
+  const texts = [
+    'mohalla',
+    'category',
+    'description',
+    'location'
+  ];
+
+  if (!el.hideName.checked) {
+    texts.push('name');
+  }
+
+  if (texts.some(n => !el[n].value.trim())) {
+    return done(t('missing'));
+  }
+
+  if (!el.gps.value) {
+    return done(t('needGps'));
+  }
+
+  const mobile = el.mobile.value.trim();
+  const pin = el.pin.value.trim();
+  const pin2 = el.pin2.value.trim();
+
+  if (!/^03[0-9]{9}$/.test(mobile)) {
+    return done(t('mobileError'));
+  }
+
+  if (!/^[0-9]{6}$/.test(pin)) {
+    return done(t('pinError'));
+  }
+
+  if (!/^[0-9]{6}$/.test(pin2)) {
+    return done(t('pinError'));
+  }
+
+  if (pin !== pin2) {
+    return done(t('mismatch'));
+  }
+
+  const data = Object.fromEntries(new FormData(form));
+
+  data.mobile = mobile;
+  data.pin = pin;
+  data.pin2 = pin2;
+  data.hideName = el.hideName.checked;
+
+  data.village =
+    'Barikot, Swat, ' +
+    data.vc + ', ' +
+    data.mohalla.trim();
+
+  $('send').disabled = true;
+  $('send').textContent = t('sending');
+
+  try {
+    data.photo = await shrink($('photo').files[0]);
+  } catch (e) {
+    return done(t('photoError'));
+  }
+
+  if (
+    typeof google === 'undefined' ||
+    !google.script ||
+    !google.script.run
+  ) {
+    return done('Website connection is unavailable. Open the deployed BPIP link.');
+  }
+
+  google.script.run
+
+    .withFailureHandler(e => {
+      done(errorText(e));
+    })
+
+    .withSuccessHandler(r => {
+
+      form.reset();
+
+      el.name.required = true;
+
+      showSuccess(r);
+
+    })
+
+    .submitCitizen(data);
+};
+
+
+/* LOAD BANNER AND SOLVED COMPLAINT IMAGES */
+
+google.script.run
+
+  .withSuccessHandler(d => {
+
+    if (!d) return;
+
+    siteData = d;
+    updateHomepageNotice();
+
+    if (d.url) {
+      $('find').href = d.url + '?page=find';
+    }
+
+    if (d.banner) {
+      $('banner').src = d.banner;
+      $('banner').hidden = false;
+    }
+
+    (d.solved || []).forEach(item => {
+
+      const img = document.createElement('img');
+
+      img.src = item.src;
+      img.alt = item.caption;
+
+      const text = document.createElement('p');
+      text.textContent = item.caption;
+
+      $('slist').append(img, text);
+
+    });
+
+    $('solved').hidden = !(d.solved || []).length;
+
+  })
+
+  .withFailureHandler(e => {
+    console.error('Could not load BPIP website data:', e);
+  })
+
+  .getSiteData();
+
+</script>
+
+</body>
+</html>
